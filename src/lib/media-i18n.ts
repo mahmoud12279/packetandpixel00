@@ -1,0 +1,56 @@
+import type { Locale } from "@/lib/i18n";
+
+const en = {
+  contentIntro: "Add videos and PDF files here. Each one is a lesson.",
+  addVideo: "Add video",
+  addPdf: "Add PDF",
+  addText: "Add text lesson",
+  addQuiz: "Add quiz",
+  noLessonsYet: "No lessons yet. Start with a video or a PDF.",
+  newCourseHint: "After you save the course, you add its videos and PDF files as lessons.",
+  videoSource: "Video source",
+  srcUpload: "Upload a video file",
+  srcLink: "Link or Bunny video ID",
+  videoUploadHint: "MP4 or WebM, up to 2 GB. For bigger videos, host them on Bunny Stream or YouTube and paste the link.",
+  chooseVideo: "Choose video file",
+  replaceVideo: "Replace video",
+  videoUploading: "Uploading",
+  videoCurrent: "Current video",
+  videoMissing: "No video uploaded yet",
+  videoTooBig: "This video is too large.",
+  videoBadType: "Only MP4 or WebM videos are accepted.",
+  videoPending: "Wait for the upload to finish, then save.",
+  removeFile: "Remove",
+  pdfOptional: "Attach a PDF (optional)",
+  pdfOptionalHint: "Students can open and download it under the lesson.",
+  materials: "Lesson materials",
+};
+
+const ar: typeof en = {
+  contentIntro: "ضيف هنا الفيديوهات وملفات الـ PDF. كل واحد منهم بيبقى درس.",
+  addVideo: "إضافة فيديو",
+  addPdf: "إضافة PDF",
+  addText: "إضافة درس نصي",
+  addQuiz: "إضافة اختبار",
+  noLessonsYet: "مفيش دروس لسه. ابدأ بفيديو أو PDF.",
+  newCourseHint: "بعد ما تحفظ الكورس، هتضيف فيديوهاته وملفات الـ PDF بتاعته كدروس.",
+  videoSource: "مصدر الفيديو",
+  srcUpload: "رفع ملف فيديو",
+  srcLink: "رابط أو Video ID من Bunny",
+  videoUploadHint: "MP4 أو WebM لحد 2 جيجا. للفيديوهات الأكبر، ارفعها على Bunny Stream أو YouTube والصق الرابط.",
+  chooseVideo: "اختار ملف الفيديو",
+  replaceVideo: "استبدال الفيديو",
+  videoUploading: "جاري الرفع",
+  videoCurrent: "الفيديو الحالي",
+  videoMissing: "لسه مفيش فيديو مرفوع",
+  videoTooBig: "الفيديو ده كبير أوي.",
+  videoBadType: "بنقبل فيديوهات MP4 أو WebM بس.",
+  videoPending: "استنى الرفع يخلص وبعدها احفظ.",
+  removeFile: "إزالة",
+  pdfOptional: "إرفاق PDF (اختياري)",
+  pdfOptionalHint: "الطالب يقدر يفتحه ويحمّله تحت الدرس.",
+  materials: "ملفات الدرس",
+};
+
+export const media = (lang: Locale) => (lang === "ar" ? ar : en);
+export type MediaText = typeof en;

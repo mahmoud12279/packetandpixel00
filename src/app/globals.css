@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+/* Brand tokens sampled from the packetandpixel logo: ink black, signal yellow, paper cream. */
+:root {
+  --yellow: #f9cc0e;
+  --yellow-strong: #ffd83a;
+  --on-yellow: #0a0a0a;
+
+  --bg: #0a0a0a;
+  --surface: #121212;
+  --surface-2: #1a1a1a;
+  --line: #2b2b2b;
+  --text: #f8efda;
+  --muted: #a59f90;
+  --accent-text: #f9cc0e;
+  --ok: #5bd48a;
+  --bad: #ff6b5e;
+  --shadow: 0 1px 0 rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #fbf7ec;
+  --surface: #ffffff;
+  --surface-2: #f3ecd9;
+  --line: #e1d8bf;
+  --text: #15130c;
+  --muted: #6b6451;
+  --accent-text: #7a5d00;
+  --ok: #17803d;
+  --bad: #c2362b;
+  --shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 12px 32px -18px rgb(60 44 0 / 0.35);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-brand: var(--yellow);
+  --color-brand-strong: var(--yellow-strong);
+  --color-on-brand: var(--on-yellow);
+  --color-accent: var(--accent-text);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+  --font-sans: "Readex Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --shadow-card: var(--shadow);
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html[lang="en"] body {
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--on-yellow);
+}
+
+:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Keep numbers and code left-to-right inside Arabic text. */
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Pixel grid motif taken from the logo's scattered squares. */
+.pixel-field {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 72%);
+  opacity: 0.55;
+}
+
+/* The one orchestrated moment: packet cells light up in sequence on first load. */
+@keyframes cell-on {
+  0% {
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  100% {
+    background: var(--yellow);
+    color: var(--on-yellow);
+  }
+}
+
+.packet-cell[data-hot="true"] {
+  animation: cell-on 700ms 500ms both steps(4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .packet-cell[data-hot="true"] {
+    animation: none;
+    background: var(--yellow);
+    color: var(--on-yellow);
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
+
+/* Lesson body text from the admin editor. */
+.prose-lesson {
+  max-width: 68ch;
+}
+.prose-lesson p {
+  margin-block: 0 1em;
+}
+.prose-lesson h2,
+.prose-lesson h3 {
+  font-weight: 600;
+  margin-block: 1.6em 0.5em;
+}
+.prose-lesson code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--surface-2);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.prose-lesson pre {
+  direction: ltr;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem;
+  overflow-x: auto;
+  margin-block: 0 1em;
+}
+.prose-lesson ul {
+  list-style: disc;
+  padding-inline-start: 1.4em;
+  margin-block: 0 1em;
+}
+.prose-lesson ol {
+  list-style: decimal;
+  padding-inline-start: 1.4em;
+  margin-block: 0 1em;
+}
+.prose-lesson a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
